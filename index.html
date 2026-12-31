@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#160c09">
+<title>ليلة الكريسماس</title>
+<style>
+:root{color-scheme:dark;--cream:#fff5df;--gold:#ebc98c;--panel:rgba(40,23,15,.56)}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+body{background:#150d09;color:var(--cream);min-height:100svh;overflow-x:hidden}
+.wallpaper{position:fixed;inset:0;z-index:-3;background:#120b08 url('assets/christmas.jpeg') center bottom/cover no-repeat}
+.wallpaper::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.22),rgba(0,0,0,.18) 40%,transparent 70%)}
+@media(min-width:700px){
+.wallpaper{background-size:auto 100%;background-position:center bottom}
+.wallpaper::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#120b08 0%,transparent 36%,transparent 64%,#120b08 100%)}
+}
+main{min-height:100svh;display:flex;justify-content:center;align-items:flex-start;padding:clamp(20px,5.5svh,60px) 18px 8vh}
+.lock{width:min(100%,360px);text-align:center;transition:opacity .35s,transform .35s}
+.ornament{color:var(--gold);font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center;gap:12px;text-shadow:0 0 16px #d69f4b;margin-bottom:14px}
+.ornament::before,.ornament::after{content:"";display:block;height:1px;width:42px;background:linear-gradient(90deg,transparent,var(--gold))}
+.ornament::after{transform:scaleX(-1)}
+h1{font-weight:650;font-size:clamp(23px,5.8vw,29px);line-height:1.45;margin:0 0 5px;text-shadow:0 2px 12px #000}
+.hint{font-weight:400;font-size:16px;line-height:1.7;color:#f5e1bc;margin:0;text-shadow:0 2px 8px #000}
+.dots{direction:ltr;display:flex;gap:12px;justify-content:center;align-items:center;margin:24px 0 15px}
+.dot{width:11px;height:11px;border:1.5px solid #e9c88b;border-radius:50%;transition:background .13s,transform .13s;box-shadow:0 0 9px rgba(236,185,107,.24)}
+.dot.active{background:#fff0cd;transform:scale(1.12);box-shadow:0 0 10px #f4cd84}
+.dots.wrong{animation:shake .35s ease}
+@keyframes shake{25%,75%{transform:translateX(-9px)}50%{transform:translateX(9px)}}
+.status{height:20px;margin:0;color:#ffb3aa;font-size:13px}
+.keypad{direction:ltr;display:grid;grid-template-columns:repeat(3,1fr);gap:10px 15px;width:min(252px,100%);margin:auto;justify-items:center}
+.key{font:inherit;color:#fff8ee;width:clamp(54px,9.4svh,68px);height:clamp(54px,9.4svh,68px);border-radius:50%;border:1px solid rgba(255,213,148,.4);background:linear-gradient(155deg,rgba(101,74,48,.49),rgba(32,22,14,.5));backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);font-size:30px;font-weight:400;display:grid;place-items:center;cursor:pointer;touch-action:manipulation;transition:background .12s,transform .12s,border .12s;box-shadow:inset 0 1px 2px rgba(255,243,216,.12),0 3px 12px rgba(0,0,0,.2)}
+.key:active{transform:scale(.92);background:rgba(220,171,108,.55);border-color:#f6d7a0}
+.key:focus-visible{outline:2px solid #fff0b4;outline-offset:3px}
+.delete{font-size:21px;background:transparent;border-color:transparent;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.delete svg{width:27px;height:27px}
+.empty{pointer-events:none}
+.unlocked{display:none;padding:35px 12px;text-shadow:0 3px 13px #000}
+.unlocked.show{display:block;animation:appear .6s ease both}
+.unlocked .heart{font-size:50px;display:block;color:#ffce8b;filter:drop-shadow(0 0 14px #b85d32);margin-bottom:15px}
+.unlocked h2{font-size:26px;margin:0}
+@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.lock[hidden]{display:none}
+@media(max-height:640px){main{padding-top:18px}.ornament{margin-bottom:5px}.dots{margin-top:14px;margin-bottom:5px}.keypad{gap:6px 12px}.key{width:50px;height:50px;font-size:26px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link rel="stylesheet" href="surprise.css">
+<link rel="stylesheet" href="fire-heart.css">
+<link rel="stylesheet" href="quiz.css">
+<link rel="stylesheet" href="ending.css">
+</head>
+<body>
+<audio id="love-song" src="assets/song.m4a" autoplay loop preload="auto" playsinline></audio>
+
+<div class="wallpaper" aria-hidden="true"></div>
+<main id="lock-screen">
+  <section class="lock" id="lock" aria-labelledby="welcome">
+    <div class="ornament" aria-hidden="true">✦</div>
+    <h1 id="welcome">اهلا يحلوه اكتبي رمز الدخول</h1>
+    <p class="hint">اليوم الي عرفتك فيه .</p>
+    <div class="dots" id="dots" aria-label="تم إدخال صفر من سبعة أرقام">
+      <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    </div>
+    <p class="status" id="status" role="status" aria-live="polite"></p>
+    <div class="keypad" aria-label="لوحة الأرقام">
+       <button class="key" data-digit="1">1</button><button class="key" data-digit="2">2</button><button class="key" data-digit="3">3</button>
+       <button class="key" data-digit="4">4</button><button class="key" data-digit="5">5</button><button class="key" data-digit="6">6</button>
+       <button class="key" data-digit="7">7</button><button class="key" data-digit="8">8</button><button class="key" data-digit="9">9</button>
+       <span class="empty" aria-hidden="true"></span><button class="key" data-digit="0">0</button>
+       <button class="key delete" id="delete" aria-label="حذف آخر رقم">
+         <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 6h13a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H11L2 14z"/><path d="m15 11 6 6m0-6-6 6"/></svg>
+       </button>
+    </div>
+  </section>
+  <section class="unlocked" id="unlocked" aria-live="polite">
+    <span class="heart" aria-hidden="true">♥</span>
+    <h2>تم فتح القفل</h2>
+  </section>
+</main>
+<div class="surprise" id="surprise" data-stage="tree" hidden>
+  <div class="tree-background" aria-hidden="true"></div>
+  <div class="fire-background" aria-hidden="true"></div>
+  <div class="quiz-background" aria-hidden="true"></div>
+  <div class="ending-background" aria-hidden="true"></div>
+  <canvas class="fireworks-canvas" id="fireworks" aria-hidden="true"></canvas>
+  <div class="particles" id="particles" aria-hidden="true"></div>
+
+  <section id="stage-tree" class="stage tree-stage" aria-label="مفاجأة الكريسماس">
+    <div class="new-year-roll" role="img" aria-label="2026 ثم 2027" dir="ltr">
+      <span aria-hidden="true">202</span><span class="year-slot" aria-hidden="true"><span class="year-six">6</span><span class="year-seven">7</span></span>
+    </div>
+    <div class="love-note" lang="ar" dir="rtl">
+      <div class="note-mark" aria-hidden="true">♥</div>
+      <h2 class="new-year-love">أحَبك عند نهاية ٢٠٢٦ لبداية ٢٠٢٧ كلها</h2>
+      <p>بشهر سبتمبر تعرفنا على بعض، ومن ذاك اليوم صار سبتمبر أحلى شهر بالسنة عندي. إنتِ أحلى شي صار بحياتي، يا دانـه روحي.</p>
+    </div>
+    <button class="gift-corner" id="gift-start" aria-label="اضغطي هنا لفتح الهدية">
+      <span class="gift-callout">اضغطي هنا <span class="arrow" aria-hidden="true">↓</span></span>
+      <span class="gift-art" aria-hidden="true">
+        <span class="gift-body"></span><span class="gift-lid"></span><span class="bow"><span class="bow-knot"></span></span>
+      </span>
+    </button>
+  </section>
+  <section id="stage-unwrap" class="stage" hidden>
+    <div class="interaction">
+      <h2 class="instruction">هاي الهدية إلج، يا بعد گلبي</h2>
+      <p class="interaction-sub" id="wrap-instruction">اسحبي التغليف بإيدج حتى تفتحينها.</p>
+      <div class="art-space">
+        <div class="unwrap-stack" id="unwrap-stack">
+          <div class="cardboard"></div><div class="box-lid"></div>
+          <button class="drag-wrap" id="wrap-drag" aria-label="اسحبي غلاف الهدية">
+            <span class="gift-art" aria-hidden="true" style="display:block">
+              <span class="gift-body"></span><span class="gift-lid"></span><span class="bow"><span class="bow-knot"></span></span>
+            </span>
+          </button>
+        </div>
+        <span class="glow-spark" aria-hidden="true">✦</span>
+      </div>
+      <div class="drag-hint" aria-hidden="true"><span>↔</span> حركي الغلاف بإصبعج</div>
+    </div>
+  </section>
+  <section id="stage-envelope" class="stage" hidden>
+    <div class="interaction">
+      <h2 class="instruction" id="envelope-title">رسالة من گلبي إلج</h2>
+      <p class="interaction-sub" id="envelope-instruction">اسحبي المقص على طول الخط حتى تقصّين الظرف.</p>
+      <div class="envelope-zone" id="envelope-zone">
+        <div class="envelope-shell" aria-hidden="true">
+          <div class="envelope-back"></div>
+          <div class="envelope-paper"></div>
+          <div class="envelope-front"></div>
+          <div class="envelope-flap"></div>
+          <span class="envelope-seal">♥</span>
+        </div>
+        <span class="cut-label" id="cut-label">قصّي هنا</span>
+        <div class="cutline" id="cutline"><span class="cutline-progress"></span></div>
+        <button class="scissors" id="scissors" aria-label="اسحبي المقص من اليمين لليسار على الخط">✂️</button>
+        <button class="letter-pull" id="letter-pull" aria-label="اسحبي الورقة من الظرف" hidden><span aria-hidden="true">↑</span> اسحبي الورقة</button>
+      </div>
+      <div class="drag-hint" id="envelope-hint" aria-hidden="true"><span>←</span> من اليمين لليسار</div>
+    </div>
+  </section>
+  <section id="stage-letter" class="stage read-stage" hidden>
+    <div class="letter-panel">
+      <header class="read-heading"><h2>بعد القراءة ننتقل للخطوة الجاية</h2><div class="countdown" id="countdown" aria-label="العد التنازلي" hidden>10</div></header>
+      <article class="letter-scroll" id="letter-scroll" tabindex="0" aria-label="رسالة حب إلى دانه">
+        <div class="letter-topmark" aria-hidden="true">♥</div>
+        <h2 class="letter-year-heading">أحَبك عند نهاية ٢٠٢٦ لبداية ٢٠٢٧ كلها</h2>
+        <p>حبيبتي دانـه وروحي وعيوني قبل لا تنتهي سنة 2026 وندخل سنة 2027 أريد أگولج شغلة من گلبي</p>
+        <p>أريدج تعرفين إنج أحلى شي صار بحياتي وأحلى صدفة جمعتني بيج وإنه مهما تمر السنين وتتغير الأيام، تبقين إنتِ أجمل أقداري وأغلى إنسانة بگلبي</p>
+        <p>راح تخلص سنة وتبدي سنة جديدة بس حبي إلج ما يتغير، بالعكس كل يوم يمر أحس أحبج أكثر من اليوم اللي قبله يا بعد روحي أتمنى سنة 2027 تكون سنة فرح إلج، سنة تتحقق بيها كل أمنياتج، وما أشوف بعيونج غير السعادة</p>
+        <p>أتمنى أبدي وياج هالسنة وأكمل وياج كل السنين الجاية، وأظل أعايدج بكل سنة وإنتِ حبيبتي ونبض گلبي. أريد كل ليلة رأس سنة نكون سوه، وكل عيد نضحك سوه، وكل يوم أگدر أگولج بيه أحبج أكثر من البارحة</p>
+        <p>يا حلوة عيوني، إذا عندي أمنية وحدة قبل دخول 2027 فهي إنج تبقين إلي وما يجي يوم أشوف بيه الدنيا بدونج</p>
+        <p>كل عام وإنتِ حبيبتي وكل عام وإنتِ فرحتي وكل عام وإنتِ أجمل شي ايوته بعمري</p>
+        <p>أحبج هالسنة وأحبج بالسنة الجاية، وأحبج بكل سنة تجي يا بعد گلبي إنتِ</p>
+        <div class="letter-end" aria-hidden="true">♥</div>
+      </article>
+      <p class="read-footer" id="read-footer">اسحبي الرسالة للأسفل حتى تكملين القراءة.</p>
+    </div>
+  </section>
+  <section id="stage-final" class="stage final-stage" hidden aria-label="القلب الناري الذي يحمل الحرفين إم ودي">
+    <button class="fire-heart-button" id="fire-heart-button" aria-label="اضغط على القلب الناري">
+      <span class="fire-initials" aria-hidden="true">M <span>♥</span> D</span>
+      <span class="fire-dana" aria-hidden="true">دانـه</span>
+    </button>
+    <button class="fire-heart-cta" id="fire-heart-cta">اضغط على القلب الناري</button>
+  </section>
+  <section id="stage-quiz" class="stage quiz-stage" hidden aria-labelledby="quiz-heading">
+    <div class="quiz-card question-card" id="quiz-question-card">
+      <header class="quiz-top">
+        <span class="quiz-top-title" id="quiz-heading"><span aria-hidden="true">♥</span> اختبار دانـه</span>
+        <span class="quiz-counter" id="quiz-counter" dir="ltr">1 / 10</span>
+      </header>
+      <div class="quiz-progress" role="progressbar" id="quiz-progress" aria-label="تقدم الاختبار" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0"><div id="quiz-progress-fill"></div></div>
+      <h2 class="question-text" id="question-text" aria-live="polite"></h2>
+      <div class="quiz-options" id="quiz-options" role="group" aria-labelledby="question-text"></div>
+      <div class="quiz-bottom">
+        <p class="quiz-feedback" id="quiz-feedback" aria-live="polite"></p>
+        <button class="quiz-next" id="quiz-next" hidden>السؤال الجاي <span aria-hidden="true">←</span></button>
+      </div>
+    </div>
+    <div class="quiz-card result-card" id="quiz-result-card" hidden>
+      <div class="result-heart" aria-hidden="true">♥</div>
+      <p class="result-label">علامة الاختبار</p>
+      <div class="score-circle" id="score-circle"><span class="score-number" id="quiz-score" dir="ltr">0 / 10</span></div>
+      <h2 id="quiz-result-title"></h2>
+      <p id="quiz-result-subtitle"></p>
+      <button class="quiz-continue" id="quiz-continue">اضغط على أي مكان بالشاشة وننتقل إلى الخطوة الجاية</button>
+    </div>
+  </section>
+  <section id="stage-next" class="stage ending-stage" hidden aria-labelledby="ending-heading">
+    <div class="ending-message">
+      <div class="ending-initials" dir="ltr" aria-hidden="true">M <span>♥</span> D</div>
+      <h2 id="ending-heading">أحَبك يا دانـه</h2>
+      <p class="ending-lead">إنتِ أحلى شي صار بحياتي.</p>
+      <p>من عرفِتج صارت الدنيا بعيوني أحلى، وياج حتى أبسط اللحظات تصير ذكرى ما أنساها. أتمنى كل سنيني الجاية تكون وياج، وأظل أگولج أحبج كل يوم.</p>
+      <p class="ending-signature">نعلبوج شگد أحبج يا بعد روحي ♥</p>
+    </div>
+    <div class="ending-actions">
+      <button class="share-motion" id="share-motion" type="button">مشاركة الذكرى المتحركة</button>
+      <button class="share-image" id="share-image" type="button">مشاركة الصورة مع الرسالة</button>
+      <p class="share-status" id="share-status" aria-live="polite"></p>
+    </div>
+  </section>
+</div>
+<script src="surprise.js" defer></script>
+<script src="fire-heart.js" defer></script>
+<script src="quiz.js" defer></script>
+<script src="ending.js" defer></script>
+<script>
+(() => {
+  const passcode = "2026725";
+  const dots = document.querySelector("#dots");
+  const status = document.querySelector("#status");
+  const lock = document.querySelector("#lock");
+  const unlocked = document.querySelector("#unlocked");
+  let input = "", checking = false, opened = false;
+  function paint() {
+    [...dots.children].forEach((dot, i) => dot.classList.toggle("active", i < input.length));
+    dots.setAttribute("aria-label", "تم إدخال " + input.length + " من سبعة أرقام");
+  }
+  function add(n) {
+    if (checking || opened || input.length >= passcode.length) return;
+    status.textContent = "";
+    input += n;
+    paint();
+    if (input.length === passcode.length) {
+      checking = true;
+      if (input === passcode) {
+        setTimeout(() => {
+          opened = true;
+          lock.hidden = true;
+          document.dispatchEvent(new CustomEvent("christmas:unlock"));
+        }, 220);
+      } else {
+        status.textContent = "رمز الدخول غير صحيح، جربي مرة ثانية.";
+        dots.classList.add("wrong");
+        setTimeout(() => {
+          dots.classList.remove("wrong");
+          input = "";
+          paint();
+          checking = false;
+        }, 450);
+      }
+    }
+  }
+  function erase() {
+    if (checking || opened) return;
+    input = input.slice(0, -1);
+    status.textContent = "";
+    paint();
+  }
+  document.querySelectorAll("[data-digit]").forEach(button => button.addEventListener("click", () => add(button.dataset.digit)));
+  document.querySelector("#delete").addEventListener("click", erase);
+  document.addEventListener("keydown", event => {
+    if (/^\d$/.test(event.key)) { event.preventDefault(); add(event.key); }
+    else if (event.key === "Backspace" || event.key === "Delete") { event.preventDefault(); erase(); }
+  });
+})();
+</script>
+</body>
+</html>

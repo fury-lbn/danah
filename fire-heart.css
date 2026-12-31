@@ -1,0 +1,29 @@
+.music-toggle{position:fixed;z-index:20;top:calc(env(safe-area-inset-top,0px) + 13px);left:14px;display:grid;place-items:center;width:43px;height:43px;border:1px solid #ffe5ab45;border-radius:50%;background:#1c1715b3;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#ffe7ad;box-shadow:0 3px 12px #08030544;font-size:23px;font-family:inherit;cursor:pointer;touch-action:manipulation}
+.music-toggle[aria-pressed=true]{background:#6b3c2a99;border-color:#f4d79b8f}
+.music-toggle:focus-visible,.fire-heart-button:focus-visible,.fire-heart-cta:focus-visible{outline:2px solid #ffe0a3;outline-offset:4px}
+.fire-background{position:absolute;inset:0;z-index:-2;visibility:hidden;opacity:0;background:#14232b url('assets/fire-heart.jpeg') center center/cover no-repeat;transition:opacity .9s ease,filter .8s ease}
+.surprise[data-stage=final] .fire-background,.surprise[data-stage=quiz] .fire-background{visibility:visible;opacity:1}
+.surprise[data-stage=final] .tree-background,.surprise[data-stage=quiz] .tree-background{visibility:hidden}
+.surprise[data-stage=quiz] .fire-background{filter:brightness(.40) blur(3px)}
+.fireworks-canvas{position:absolute;inset:0;z-index:4;width:100%;height:100%;pointer-events:none;display:none}
+.surprise[data-stage=final] .fireworks-canvas{display:block}
+.surprise[data-stage=final] .particles{z-index:5;opacity:.95}
+.surprise[data-stage=quiz] .particles{opacity:.35}
+.final-stage{z-index:7;overflow:visible;display:block;padding:0;animation:none!important}
+.fire-heart-button{position:absolute;left:50.55%;top:49.7%;transform:translate(-50%,-50%);width:min(540px,max(27vw,18svh));height:min(540px,max(25vw,16.8svh));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:transparent;border:0;border-radius:48%;font-family:inherit;color:#fff7e6;cursor:pointer;touch-action:manipulation;padding:0;text-shadow:0 2px 8px #080907,0 0 14px #ffb469,0 0 27px #ff8627;transition:filter .23s ease}
+.fire-heart-button:active,.fire-heart-button.bursting{filter:brightness(1.7) drop-shadow(0 0 18px #ff9a4d)}
+.fire-initials{display:flex;align-items:center;justify-content:center;gap:clamp(5px,1.5vw,13px);direction:ltr;white-space:nowrap;font-family:Georgia,serif;font-weight:700;line-height:1.05;letter-spacing:-.05em;font-size:clamp(29px,max(5.2vw,3.4svh),76px);animation:initial-glow 2.5s ease-in-out infinite}
+.fire-initials>span{color:#ff7b79;font-family:system-ui,sans-serif;font-size:.54em;letter-spacing:0;text-shadow:0 0 10px #ff4461,0 0 18px #ff663e}
+.fire-dana{color:#ffe7c6;font-size:clamp(13px,max(2vw,1.8svh),28px);font-weight:600;letter-spacing:.05em;line-height:1.2}
+@keyframes initial-glow{50%{text-shadow:0 2px 8px #080907,0 0 21px #ffcc91,0 0 35px #ff823b}}
+.fire-heart-cta{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 12%);transform:translateX(-50%);min-width:230px;max-width:90%;padding:13px 24px 15px;background:linear-gradient(140deg,#2f3339c9,#1a252cd9);border:1px solid #ffd9a479;border-radius:28px;box-shadow:0 0 22px #ffb56c24,0 9px 24px #04101866;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font:inherit;font-size:clamp(16px,3.8vw,21px);font-weight:650;color:#fff1d6;text-shadow:0 1px 5px #000;white-space:nowrap;cursor:pointer;touch-action:manipulation;animation:cta-glow 2.8s ease-in-out infinite}
+.fire-heart-cta:active{background:#5d3e33ed}
+@keyframes cta-glow{50%{box-shadow:0 0 35px #ffad5b45,0 9px 24px #04101866;border-color:#ffe0ac}}
+.quiz-stage{z-index:7}
+.quiz-card{width:min(390px,94vw);padding:35px 22px;background:linear-gradient(155deg,#222e36e8,#34212cea);border:1px solid #ffcc926b;border-radius:23px;box-shadow:0 17px 46px #0b101c95,0 0 30px #e68f4722;text-align:center;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:#ffefd9}
+.quiz-heart{font-size:42px;color:#ff8d8b;filter:drop-shadow(0 0 12px #ff574e);display:block;line-height:1;margin-bottom:14px}
+.quiz-card h2{margin:4px 0 10px;font-size:clamp(25px,6vw,32px)}
+.quiz-card p{margin:0;color:#f6d7b6;font-size:16px}
+@media(min-aspect-ratio:1/1){.fire-heart-cta{bottom:8%}}
+@media(max-height:640px){.fire-heart-cta{bottom:8%}.music-toggle{width:38px;height:38px;font-size:20px}}
+@media(prefers-reduced-motion:reduce){.fire-initials,.fire-heart-cta{animation:none}}
